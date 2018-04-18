@@ -1,6 +1,4 @@
-## Welcome to the PVPIAACL wiki!
-
-This wiki contains pages for users of the PVPIAACL package. Among others, R code examples are given and frequent errors (and hopefully their solutions) are discussed.
+This wiki contains pages for users of the PVPIAACL package. Among others, [R code examples](https://github.com/jcgaasch/PVPIAACL/wiki/PVPIAACL-example-code) are given and [frequent errors](https://github.com/jcgaasch/PVPIAACL/wiki/Frequent-errors) (and hopefully their solutions) are discussed.
 
 Feel free to contribute to the wiki by extending it!
 
