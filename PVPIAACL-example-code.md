@@ -22,17 +22,17 @@ devtools::install_github('jcgaasch/PVPIAACL')
 # Data preparation of conditioning variables
 # ---------------------------------------------------------------------
 
-# If preferred, the conditioning variables can be prepared in a 
+# If preferred, the conditioning variables can be prepared in a
 # statistical programme other than R and read in afterwards.
 
-# The conditioning data must contain the sequential ID of the 
+# The conditioning data must contain the sequential ID of the
 # participants. The variable's name must be 'seqid'.
 
 # The basic background specification ensuring model-based
 # weighting can be specified in R as follows:
 # Basis specification:
-# 'AGE_R', 'GENDER_R', 'C_D05', 'I_Q08', 'J_Q01_C', 'J_Q03a', 
-# 'NATIVESPEAKER', 'MONTHLYINCPR', 'Federal_state', 'GKPOL', 'PARED', 
+# 'AGE_R', 'GENDER_R', 'C_D05', 'I_Q08', 'J_Q01_C', 'J_Q03a',
+# 'NATIVESPEAKER', 'MONTHLYINCPR', 'Federal_state', 'GKPOL', 'PARED',
 # 'IMGEN', 'EDCAT8'
 
 # Read in PIAAC file
@@ -40,8 +40,8 @@ path <- 'file path to PIAAC data/'
 piaac <- haven::read_dta(file = paste0(path, 'ZA5845_v2-0-0.dta'))
 
 # Select basic specification
-X <- piaac[, c('SEQID', 'AGE_R', 'GENDER_R', 'C_D05', 'I_Q08', 
-               'J_Q01_C', 'J_Q03a', 'NATIVESPEAKER', 'MONTHLYINCPR', 
+X <- piaac[, c('SEQID', 'AGE_R', 'GENDER_R', 'C_D05', 'I_Q08',
+               'J_Q01_C', 'J_Q03a', 'NATIVESPEAKER', 'MONTHLYINCPR',
                'Federal_state', 'GKPOL', 'PARED', 'IMGEN', 'EDCAT8')]
 # Sequential ID in lowercase letters
 names(X)[1] <- 'seqid'
@@ -65,20 +65,26 @@ library(PVPIAACL)
 # Specify path to competence test data.
 path <- 'file path to PIAAC and PIAAC-L competence data/'
 
-# Estimate plausible values for PIAAC literacy, numeracy and problem 
+# Estimate plausible values for PIAAC literacy, numeracy and problem
 # solving.
 piaac_lit_num_ps <- litnumps12(path = path, X = X)
 
-# Estimate longitudinal plausible values for PIAAC and PIAAC-L 
+# Estimate longitudinal plausible values for PIAAC and PIAAC-L
 # literacy and numeracy.
 piaacl_lit_num <- litnum1215(path = path, X = X)
 
-# Estimate plausible values for PIAAC-L anchor persons (literacy, 
+# Estimate plausible values for PIAAC-L anchor persons (literacy,
 # numeracy) and partners (reading, mathematics).
-# The conditioning variables for the anchor persons and their 
+# The conditioning variables for the anchor persons and their
 # partners have to be given separately to the function.
-piaacl_anchor_partner <- anchorpartner15(path = path, 
-                                         Xanchor = X, 
+# Also, the ID variable has to be changed from 'seqid' to
+# 'pnrfestid':
+piaacl <- haven::read_dta(file = paste0(path, 'ZA5989_Persons_15_v3-0-0.dta'))
+piaacl <- piaacl[, c('seqid', 'pnrfestid')]
+Xanchor <- merge(piaacl, X)
+Xanchor <- Xanchor[, -1]
+piaacl_anchor_partner <- anchorpartner15(path = path,
+                                         Xanchor = Xanchor,
                                          Xpartner = NULL)
 
 # All functions return a list that consists of one data frame per
@@ -92,7 +98,7 @@ piaacl_anchor_partner <- anchorpartner15(path = path,
 # imputed.
 
 # Save the R object
-save(piaac_lit_num_ps, X, 
+save(piaac_lit_num_ps, X,
      file = paste0(path, 'PVs_PVPIAACL.RData'))
 
 # clear the environment and quit R
